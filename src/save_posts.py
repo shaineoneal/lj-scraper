@@ -387,12 +387,12 @@ class LJPost:
         else:
             filename += ".html"
 
-        save_path = Path(output_dir) / filename
+        save_path = Path(output_dir) / self.username / filename
         save_path.parent.mkdir(parents=True, exist_ok=True)
         with open(save_path, "w", encoding="utf-8") as f:
             f.write(await self.render_html(self.username))
 
-        print(f"    [$text-success]✔ Saved post to: {output_dir / filename}[/$text-success]")
+        print(f"    [$text-success]✔ Saved post to: {save_path}[/$text-success]")
 
         return save_path
 
