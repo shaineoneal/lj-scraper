@@ -680,7 +680,9 @@ async def main_async(target=None, settings=None):
         print("[bold $success]All posts already completed.[/bold $success]")
         if inventory and target.endswith(".xlsx"):
             # Sync Excel from tracker
-            await inventory.create_posts_tab(output_dir, [excel_status(url, {"status": tracker.data.get("items", {}).get(url, {})}, tracker) for url in posts])
+            statuses = [excel_status(url, {"status": tracker.data.get("items", {}).get(url, {})}, tracker) for url in posts]
+            await inventory.create_posts_tab(output_dir, statuses)
+            print_status_counts(statuses)
         return
 
     update_status("Launching browser context...")
@@ -717,7 +719,9 @@ async def main_async(target=None, settings=None):
 
             if target.endswith(".xlsx") and inventory:
                 output_path = output_dir
-                await inventory.create_posts_tab(output_dir, [excel_status(url, results, tracker) for url in posts])
+                statuses = [excel_status(url, results, tracker) for url in posts]
+                await inventory.create_posts_tab(output_dir, statuses)
+                print_status_counts(statuses)
                 print(f"\n[bold]Updated Excel file {Path(target)} with post statuses.[/bold]")
 
             if failed_count == 0:
