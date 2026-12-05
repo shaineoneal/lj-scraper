@@ -669,7 +669,7 @@ async def main_async(target=None, settings=None):
         name="save_posts",
         input_type=input_type,
         input_path=target if input_type in ("xlsx", "txt") else None,
-        input_items=posts,
+        input_posts=posts,
         max_attempts=3,
     )
     tracker.load_or_create()
